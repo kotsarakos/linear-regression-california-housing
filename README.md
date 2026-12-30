@@ -106,3 +106,9 @@ test_linear_regression.py    pytest unit tests
 requirements.txt             numpy, scikit-learn, pytest
 assets/banner.svg            the banner above
 ```
+
+<br>
+
+<p align="center">
+  <sub>Made by <a href="https://github.com/kotsarakos"><b>Konstantinos Kotsaras</b></a> · <a href="https://kotsaras.dev">kotsaras.dev</a></sub>
+</p>
