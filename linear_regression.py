@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 
 
 class LinearRegression:
@@ -25,8 +24,11 @@ class LinearRegression:
         # Append a column of ones to X to account for the b term
         X_ext = np.hstack((X, np.ones((X.shape[0], 1))))
 
-        # Compute parameters using the Normal Equation
-        theta = np.linalg.inv(X_ext.T.dot(X_ext)).dot(X_ext.T).dot(y)
+        # Solve the least-squares problem min ||X_ext theta - y||^2.
+        # This gives the same answer as the Normal Equation
+        # theta = (X^T X)^-1 X^T y, but it does not invert X^T X, so it stays
+        # stable and still works when features are collinear (X^T X singular).
+        theta, *_ = np.linalg.lstsq(X_ext, y, rcond=None)
 
         # Split the parameter vector into weights and b term
         self.w = theta[:-1]  # All elements are the weights, apart from the last one 
@@ -59,10 +61,13 @@ class LinearRegression:
         # Predict output
         y_hat = self.predict(X)
 
+        # y must be 1D like y_hat, otherwise (y_hat - y) broadcasts to an
+        # n x n matrix and the MSE is silently wrong
+        if y.shape != y_hat.shape:
+            raise ValueError("y must be 1D with one value per row of X.")
+
         # Compute Mean Squared Error (MSE)
         mse = ((y_hat - y) ** 2).mean()
 
         # Return predictions and MSE
         return y_hat, mse
-
-
